@@ -6,7 +6,7 @@ abstract: "Stickler is a deterministic Python diff reviewer and recorded LLM ver
 authors:
   - family-names: "Engelmann"
     given-names: "David"
-version: "0.1.0"
+version: "0.2.0"
 license: "MIT"
 repository-code: "https://github.com/david-engelmann/stickler"
 url: "https://github.com/david-engelmann/stickler"
