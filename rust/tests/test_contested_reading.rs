@@ -773,7 +773,12 @@ fn a_line_break_label_mints_no_closing_line_in_a_hand_built_reading() {
 /// Finding 2, the handed counts. A reading built by hand
 /// prints its closing counts as the sums over the sections
 /// it states, under FIX-CK-20, and the counts it was
-/// handed never stand.
+/// handed never stand. The set blocks of the same
+/// rendering stand asserted whole in their own slices
+/// beside the closing under CK-69, so a build that moves a
+/// line within a block or stands a line of a block twice
+/// fails at the block it touches, where the closing counts
+/// stand unchanged.
 #[test]
 fn a_hand_built_reading_prints_the_counts_of_its_sections() {
     let reading = Contested {
@@ -806,4 +811,19 @@ fn a_hand_built_reading_prints_the_counts_of_its_sections() {
         ],
         "{out}"
     );
+    let set_blocks: [&str; 1] =
+        ["Set, only set\napp.py, line 4, near placeholder name\nFlags read, 2\nContested, 1"];
+    let parts: Vec<&str> = out.split("\n\n").collect();
+    let blocks = &parts[1..parts.len() - 1];
+    assert_eq!(
+        blocks.len(),
+        set_blocks.len(),
+        "the contested output stands in its set blocks\n{out}"
+    );
+    for (index, block) in set_blocks.iter().enumerate() {
+        assert_eq!(
+            blocks[index], *block,
+            "the contested set block stands whole in its own slice\n{out}"
+        );
+    }
 }
