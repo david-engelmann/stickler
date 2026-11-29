@@ -24,7 +24,7 @@ fn agents_carries_the_canonical_marker() {
 #[test]
 fn readme_states_the_closed_round_count() {
     let text = read("README.md");
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 #[test]
@@ -312,7 +312,7 @@ fn readme_reports_the_round_4_standing() {
     // while Round 45 stood built, until the Round 45
     // closure landed slice 46 and the count returned to
     // zero.
-    assert_eq!(text.matches("built and in review").count(), 1);
+    assert_eq!(text.matches("built and in review").count(), 0);
 }
 
 #[test]
@@ -330,7 +330,7 @@ fn readme_reports_the_round_5_standing() {
         example named as constructed, with the suite running offline \
         on the recorded and constructed sets.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 #[test]
@@ -349,7 +349,7 @@ fn readme_reports_the_round_6_standing() {
         and census, with the suite running offline on the recorded \
         envelopes and sets.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 #[test]
@@ -367,7 +367,7 @@ fn readme_reports_the_round_7_standing() {
         beside check, render, review, census, and rejudged, with the \
         suite running offline on the recorded verdicts.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 #[test]
@@ -389,7 +389,7 @@ fn readme_reports_the_round_8_standing() {
         review, census, rejudged, and split, with the suite running \
         offline on the recorded verdicts.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 #[test]
@@ -415,7 +415,7 @@ fn readme_reports_the_round_9_standing() {
         rejudged, split, and set review renderings, with the suite \
         running offline on the recorded verdicts.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 #[test]
@@ -441,7 +441,7 @@ fn readme_reports_the_round_10_standing() {
         README brought to the fleet README standard, with the suite \
         running offline on the recorded verdicts.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 #[test]
@@ -467,7 +467,7 @@ fn readme_reports_the_round_11_standing() {
         the set review rendering, with the suite running offline on the \
         recorded verdicts.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 #[test]
@@ -495,7 +495,7 @@ fn readme_reports_the_round_12_status() {
         large change set and large diff under examples, with the suite \
         running offline on the recorded verdicts.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 13 pins. The obligations pin fails against
@@ -1015,7 +1015,7 @@ fn readme_reports_the_round_13_status() {
         examples, with the suite running offline on the recorded \
         verdicts.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 14 status pin, in the standing form. It
@@ -1045,7 +1045,7 @@ fn readme_reports_the_round_14_status() {
         the constructed shapes collection under examples, with the \
         suite running offline on the recorded verdicts.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 15 status pin, in the standing form. It
@@ -1077,7 +1077,7 @@ fn readme_reports_the_round_15_status() {
         heads, and the constructed choices collection under examples, \
         with the suite running offline on the recorded verdicts.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 16 status pin in slice form. It fails
@@ -1105,7 +1105,7 @@ fn readme_reports_the_round_16_status() {
         and choices, and the constructed categories collection under \
         examples, with the suite running offline on the recorded verdicts.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 17 status pin in slice form. It fails
@@ -1136,7 +1136,7 @@ fn readme_reports_the_round_17_status() {
         constructed grounds collection under examples, with the suite \
         running offline on the recorded verdicts.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 18 status pin in slice form. It fails
@@ -1168,7 +1168,7 @@ fn readme_reports_the_round_18_status() {
         and grounds, and the constructed judgements collection under \
         examples, with the suite running offline on the recorded verdicts.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 #[test]
@@ -1186,7 +1186,7 @@ fn readme_reports_the_round_19_status() {
         file's recorded pairs standing whole on their flags, over the \
         collection form of CK-12.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 #[test]
@@ -1281,7 +1281,7 @@ fn readme_reports_the_round_20_status() {
         state in the order CK-8 states the judgements, each file's recorded pairs \
         standing whole on their flags, over the collection form of CK-12.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The formats posture pin of the Round 20 slice. The
@@ -1349,7 +1349,7 @@ fn readme_reports_the_round_21_status() {
         that state standing as one flag line in the form of CK-20, over the \
         collection form of CK-12.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The formats posture pin of the Round 21 slice. The
@@ -1409,7 +1409,7 @@ fn readme_reports_the_round_22_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 23 has landed. It carries the depth message repair under FIX-CK-31, the seventeen covered commands naming the depth refusal in their defect, with the render command's nesting fall and the split command's generic defect standing as they stand, and no reading of a file that parses rendering one byte differently.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 /// The Round 23 pins. The obligations pin fails
 /// against the tree Round 22 closed on by the
@@ -1436,7 +1436,7 @@ fn readme_reports_the_round_23_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 24 has landed. It carries the models reading, the twenty-first command, its sections standing per model in first appearance order, each section holding one flag group per flag carrying a verdict of that model with the one pair of that model the flag carries, over the collection form of CK-12.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 24 pins. The obligations pin fails
@@ -1470,7 +1470,7 @@ fn readme_reports_the_round_24_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 25 has landed. It carries the repeated entry standing of CK-47, pinned at the command surface over the sixteen collection commands and the rejudged pair of one entry standing twice, and the fencing enumeration of CK-46 completed under FIX-CK-32, with no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 25 pins. The obligations pin fails
@@ -1499,7 +1499,7 @@ fn readme_reports_the_round_25_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 26 has landed. It carries the checker judgement standing of a repeated entry under CK-48, pinned at the command surface over the sixteen collection commands, with no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 26 pins. The obligations pin fails
@@ -1528,7 +1528,7 @@ fn readme_reports_the_round_26_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 27 has landed. It carries the checker judgement standing of two judgement bearing entries each standing twice under CK-49, pinned at the command surface over the sixteen collection commands, with no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 27 pins. The obligations pin fails
@@ -1557,7 +1557,7 @@ fn readme_reports_the_round_27_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 28 has landed. It carries the checker judgement standing of two distinct entries under one label under CK-50, pinned at the command surface over the sixteen collection commands, with no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The formats posture pin of the Round 23 slice.
@@ -1622,7 +1622,7 @@ fn readme_reports_the_round_28_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 29 has landed. It carries the standing order of two judgement bearing entries each standing twice under CK-51, pinned at the command surface over the sixteen collection commands, with no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 29 pins. The obligations pin fails
@@ -1653,7 +1653,7 @@ fn readme_reports_the_round_29_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 30 has landed. It carries the standing order of two judgement bearing entries each standing twice at the naming seats under CK-52, pinned at the command surface over the sixteen collection commands, with no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 30 pins. The obligations pin fails
@@ -1684,7 +1684,7 @@ fn readme_reports_the_round_30_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 31 has landed. It carries the standing order of two judgement bearing entries each standing twice at the naming seats under CK-53, pinned at the command surface over the sixteen collection commands, with no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 31 pins. The obligations pin fails
@@ -1717,7 +1717,7 @@ fn readme_reports_the_round_31_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 32 has landed. It carries the standing order of two judgement bearing entries each standing twice at the print call, mutable default, call default and smell seats under CK-54, pinned at the command surface over the sixteen collection commands, with no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 32 pins. The obligations pin fails
@@ -1746,7 +1746,7 @@ fn readme_reports_the_round_32_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 33 has landed. It carries the standing order of two judgement bearing entries each standing twice at the bare except seat under CK-55, pinned at the command surface over the sixteen collection commands, with no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 33 pins. The obligations pin fails
@@ -1775,7 +1775,7 @@ fn readme_reports_the_round_33_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 34 has landed. It carries the standing order of two judgement bearing entries each standing twice at the class attribute seat under CK-56, pinned at the command surface over the sixteen collection commands, with no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 34 pins. The obligations pin fails
@@ -1804,7 +1804,7 @@ fn readme_reports_the_round_34_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 35 has landed. It carries the footer bound under CK-57, the nine standing pins restated to bind each section's printed judgement total within that section's own slice, with no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 35 pins. The obligations pin fails
@@ -1835,7 +1835,7 @@ fn readme_reports_the_round_35_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 36 has landed. It carries the closing line selected as such under CK-58, the nine standing pins restated to assert each section's closing by the line at its closing seat, asserted once per section, and one new pin seating the section whose own total carries the whole population of its reading, with no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 36 pins. The obligations pin fails
@@ -1864,7 +1864,7 @@ fn readme_reports_the_round_36_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 37 has landed. It carries the closing line standing once in its slice under CK-59, the ten standing pins restated to assert each section's closing standing once among the lines standing before the reading's closing counts in that section's own slice, asserted once per section beside the seat assertion of the same section, and no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 37 pins. The obligations pin fails
@@ -1893,7 +1893,7 @@ fn readme_reports_the_round_37_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 38 has landed. It carries the verdicts closing bound in its slice under CK-60, the one standing pin restated to assert each set section's closing of the verdicts reading at the closing seat of its own slice and standing once in its slice, asserted once per section over the four sections of its pilot fixture beside the closing counts the pin already asserts, and no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 38 pins. The obligations pin fails
@@ -1924,7 +1924,7 @@ fn readme_reports_the_round_38_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 39 has landed. It carries the remaining verdicts closings bound in their slices under CK-61, the one standing pin restated to assert each section's closing of the choices, grounds, judgements, standings and models readings at the closing seat of its own slice and standing once in its slice, asserted once per section over the sixteen sections of each of its two fixtures beside the closing counts the pin already asserts, and no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 39 pins. The obligations pin fails
@@ -1957,7 +1957,7 @@ fn readme_reports_the_round_39_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 40 has landed. It carries the states closings bound at both of their grains under CK-62, the one standing pin restated to assert each section's closing of the states reading at the closing seat of its own slice and standing among the lines of its own slice at its stated count, and each file's closing at the closing seat of its own file slice and standing once in its file slice, asserted once per section and once per file over the sections and files of each of its two fixtures beside the closing counts the pin already asserts, and no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 40 pins. The obligations pin fails
@@ -1988,7 +1988,7 @@ fn readme_reports_the_round_40_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 41 has landed. It carries the flags and outcomes closings bound in their slices under CK-63, the one standing pin restated to assert each section's closing pair of the flags reading standing as the last two lines of its own slice in its printed order and each of the pair's two lines standing once in its slice, and each section's closing of the outcomes reading standing at the closing seat of its own slice and standing once in its slice, asserted once per section over the sections of each of its two fixtures beside the closing counts the pin already asserts, and no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 41 pins. The obligations pin fails
@@ -2019,7 +2019,7 @@ fn readme_reports_the_round_41_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 42 has landed. It carries the pattern, files and contested closings bound in their slices under CK-64, the one standing pin restated to assert each section's closing pair of the three readings standing as the last two lines of its own slice in its printed order and each of the pair's two lines standing once in its slice, asserted once per section over the sections of each of its two fixtures beside the closing counts the pin already asserts, and no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 42 pins. The obligations pin fails
@@ -2048,7 +2048,7 @@ fn readme_reports_the_round_42_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 43 has landed. It carries the borderline head count bound in its slices under CK-65, the one standing pin restated to assert each section's head count of the borderline reading standing as the second line of its own slice directly after the section's head and the count line standing once in its slice, asserted once per section over the sections of each of its two fixtures beside the closing counts the pin already asserts, and no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 43 pins. The obligations pin fails
@@ -2077,7 +2077,7 @@ fn readme_reports_the_round_43_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 44 has landed. It carries the census tally blocks bound in their slices under CK-66, the one standing pin restated to assert each set block of the census reading standing whole in its own slice, its lines standing equal in order to the tally table of its set, asserted once per set block over the set blocks of each of its two fixtures beside the total lines the pin already asserts, and no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 /// The Round 44 pins. The obligations pin fails
@@ -2108,7 +2108,7 @@ fn readme_reports_the_round_44_status() {
     assert!(text.lines().any(|line| line == standing));
     let slice_line = "- Slice 45 has landed. It carries the rejudged pair groups bound in their slices under CK-67, the rejudged pin of CK-47 restated to assert each pair group of the rejudged reading standing whole in its own slice, its lines standing equal in order to the lines CK-14 states for a pair group, asserted once per pair group over the pair groups of its fixture beside the closing the pin already asserts, and no rendering over any collection moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
 
 #[test]
@@ -2127,9 +2127,9 @@ fn contract_carries_the_round_45_obligations() {
 #[test]
 fn readme_reports_the_round_45_status() {
     let text = read("README.md");
-    let standing = "- Contract, CK-68 now stands in full form in CONTRACT.md, and Round 45 stands open on it, its slice standing charged in the family's commit order and not yet built, the categories head order standing declined a sixteenth time on its verified unmoved evidence, the verdicts closings over the constructed fixture standing declined again on the one closing push computation, the split flag groups standing taken into the obligation on the executed flag groups of the hand built pin's fixture, FIX-CK-27 standing declined again with all three of its reopen triggers standing unmet and verified at five call sites at the head, and Round 45 has not closed.";
+    let standing = "- Contract, CK-68 met. It stands in full form in CONTRACT.md, and Round 45 closed on the merged slice 46 after three reviews and the owner's verification, with the spec review approving the slice at one Observation, the design counting three assertions standing added inside the pin, one flag group count assertion and one whole slice assertion per flag group, and the shipped form executing exactly that count with the per group assertion standing as one assert_eq inside a loop rather than two separately written assertions, the executed assertion count and every priced set standing exactly as the design computes them so the observation is of textual form alone and charges no seat, the design record and the build record standing approved at no finding on that axis, the standards review approving the slice, the design record and the build record at no finding, and the red team approving the slice, the design record and the build record at no finding, its tree hash standing recomputed from the listing alone at the slice tree exact, its eight warm up runs standing re-derived name for name from the build lane's banked logs, and one limitation standing named in its open, its own re-execution of the moved group slice leg and of the gate whole standing unwritten in its report's fourth and fifth sections with no grade resting on them, and CodeRabbit standing with one inline finding, 4729706527, standing dismissed by the owner, the finding asking the abstract and descriptions to state that the checker judges Python patterns so a diff of other files can pass without judgement, the shipped walk() in rust/src/checker.rs walking every line of any unified diff as text with no file or language gate, so the premise stands refuted by the shipped text, the same ground the launch checkpoint recorded at the draft's line 161. CK-68 stands met by the restatement of the hand built counts pin of FIX-CK-21, a_hand_built_split_prints_the_counts_of_its_flags in rust/tests/test_split.rs, each flag group of the split reading standing asserted whole in its own slice, the slice standing as the group's own part of the output split on the blank line separator, the head part standing first and the closing part standing last, its lines standing equal in order to the lines CK-16 states for a flag group, the naming line first, then the line of the first route, then the line of the second route, then the joint line, asserted once per flag group over the hand built fixture of that pin beside the closing the pin already asserts, with one flag group count assertion standing added in the family's form, three assertions standing added, the two flag groups and the one count, the pin's comment standing restated at its tail alone with its closing sentences extended at the split seat, and no assertion the pin already carries moving, and no rendering moving, and no production code, no fixture and no golden moving anywhere in the round. The slice stands as pull request 135 merged at 471ad07c, with main's tree standing verified equal to the slice tree 6b000064 at the owner firsthand, and the census standing at 1090. The design took the split flag groups into the obligation on the fired reprice of the split reading's Round 44 decline, both limbs standing met at the head, the rejudged pair groups standing bound under CK-67 with Round 44 closed and the contract's sequence reaching the split reading, and a formulation for its groups standing designed at a pin of the split reading's own file and worked in the open, computed the flag groups by execution over the hand built pin's fixture at two flag groups, the file app.py at line 4 under the near placeholder name standing at stickler under the first route, at stickler under the second route and at stickler jointly, and the file app.py at line 4 under the near placeholder name standing at stickler under the first route, at clean under the second route and at clean jointly, the executed closing standing cross checked against the assertion the pin already carries, priced its discrimination splits pin by pin over the base tree, the slice tree and the candidate legs, the two base splits standing executed at its desk and the slice and candidate splits standing computed, took its persisted section standing terminated at 3,956 characters so the one character the join adds forms the blank line separator after it, the cure the Round 42 reviews charged standing taken for the fourth round running, desk checked the status step against the shipped family form at the slice head, priced the storefront fold into this closure with its forms persisted, and charged the construction in the family's commit order, the verdicts closings over the constructed fixture standing declined again on the one closing push computation, the categories head order standing declined a sixteenth time on its verified unmoved evidence, FIX-CK-27 standing declined again with all three of its reopen triggers standing unmet and verified at five call sites at the head, the bound closings standing declined as bound under CK-57 through CK-67, and FIX-CK-33 standing free with no repair arising. The build verified the premise at its own hand first, constructed the slice in seven commits in the family's order, the expressly empty steps standing proven by tree hash identity at every stage, the documentation step standing restated at the six companion description seats to the one settled description with each seat standing verified pin free before and after, the status pin standing in the family form with its three assertions, the round 4 chain's slice 46 segment standing appended in the form proven against the standing Round 44 segment with no standing line reflowed, the one seat formatting adoption standing at the setup text's obligations pin heading assertion with the formatter's own output standing as the shipped setup text, and its warm up standing executed whole, the two plain controls and the six charged legs standing matched at their counted attempts with no operating system error standing in any matched run, the warm up's first detached driver standing killed silently with the box's restart during its first leg, that run standing as no counted execution with all eight runs standing re-executed under the tracked mechanism and judged from the disk alone, the fresh extraction gate standing executed over the landed slice tree at 1,090 passed and 0 failed, and the form contract standing confirmed by its own assembly at 388,495 characters. The formatting proof stands executed at this closure over the constructed setup text in stdin mode at the crate's edition with the head setup text as control. The warm up stands executed whole, no leg standing carried into this closure beside the fresh extraction gate, and the gate at this closure head stands executed whole at this closure at 1,090 passed and 0 failed. plain-base stands executed whole at 1,088 passed and 0 failed and plain-slice at 1,090 passed and 0 failed, moved-group-base stands executed whole at 1,086 passed and 2 failed, dup-group-base at 1,086 passed and 2 failed at the same two golden pins with the two sets coinciding pin for pin and the hand built pin passing whole under both legs, moved-group-slice at 1,087 passed and 3 failed, dup-group-slice at 1,087 passed and 3 failed at the same three pins, the restated hand built pin falling at its new group assertions under both slice legs with its panic standing at the pin's group assertion seat, cand-moved at exactly its two falls with the hand built pin passing whole in its standing form, cand-dup at exactly its two falls and cand-status45 standing executed at this closure as a first execution at exactly its three falls by name, contract_carries_the_round_45_obligations, readme_reports_the_round_45_status and readme_reports_the_round_4_standing, each fall standing as an assertion failure alone with no fault signature standing beside its set, every set standing at its stated seat, the two base sets standing executed at the design desk and confirmed at the build over the true head, no executed set parting from its stated set at any seat, and the stopping rule standing unfired. The storefront fold stands executed at this closure as the design priced it, its source standing as the cured draft whole differing from the shipped draft at exactly line 161 by line diff with the CodeRabbit valid clause standing cured by carriage at that line, its first screen standing recomposed to the fleet standard's order as the persisted head form, the title, the lede, the one short paragraph, the one badge set and the captured output block standing as the screen's visual, the lockup picture, the nine link nav row, the hero picture, the spectacle arc picture and the architecture picture standing removed whole from the folded README with their files standing unmoved in docs/media, the Usage formats sentence standing restated as the ten persisted sentences, amended at the owner's cure to carry verbatim the nine substrings the obligations pins of Rounds 13 through 21 assert over its tail, the design's fold pricing standing charged a Minor for those unpriced pins, with all sixteen forms standing named, the draft's two stale status sections standing dropped whole and the shipped README's Status and Programme status sections standing seated whole from the closure head and advanced in the standing form, and the Licence seat standing restated to the heading License with its body standing as the one line MIT. See [LICENSE](LICENSE), the fold adding and removing no setup pin and no count place and the census standing unmoved at the closure. The records items stand named in the open, the spec review's Observation at the slice on the per group assertion's loop form, the red team's named limitation on its two unwritten re-execution sections, and the design record's two added errata, the launch standards review's variant seat standing at line 10 where the sentence stands at line 11 in both files at the slice head and its some forty clauses standing measured at nineteen commas and sixteen named forms, none of the items moving a verdict or the slice's texts. The round's obligations pin and its status pin stand in the family's form as charged, and the suite stands at 1090. No amendment stands spent by the round, FIX-CK-33 standing free and unspent and FIX-CK-27 standing unconsumed.";
     assert!(text.lines().any(|line| line == standing));
-    let slice_line = "- Slice 46 stands built and in review. It carries the split flag groups bound in their slices under CK-68, the hand built counts pin of FIX-CK-21 restated to assert each flag group of the split reading standing whole in its own slice, its lines standing equal in order to the lines CK-16 states for a flag group, asserted once per flag group over the flag groups of its fixture beside the closing the pin already asserts, the six companion description seats restated to the one settled description at the documentation step, and no rendering moving.";
+    let slice_line = "- Slice 46 has landed. It carries the split flag groups bound in their slices under CK-68, the hand built counts pin of FIX-CK-21 restated to assert each flag group of the split reading standing whole in its own slice, its lines standing equal in order to the lines CK-16 states for a flag group, asserted once per flag group over the flag groups of its fixture beside the closing the pin already asserts, the six companion description seats restated to the one settled description at the documentation step, and no rendering moving.";
     assert!(text.lines().any(|line| line == slice_line));
-    assert!(text.contains("Closed perfection rounds, 44 of 100"));
+    assert!(text.contains("Closed perfection rounds, 45 of 100"));
 }
