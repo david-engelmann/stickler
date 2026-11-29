@@ -1,6 +1,6 @@
 # Stickler User Guide
 
-Stickler checks Python unified diffs against six built-in code and naming rules, isolates three borderline patterns where static rules overreach, and provides twenty offline rendering and analytical commands alongside `check`.
+Stickler is a command line tool that reviews code against named rules, checks a diff with a built in checker, and prints readings over verdicts that decision model routes recorded while judging a change set against those rules.
 
 ## Installation
 

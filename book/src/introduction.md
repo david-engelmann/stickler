@@ -8,7 +8,7 @@
 
 # Stickler Documentation
 
-Deterministic Python unified-diff smell checker and recorded multi-model verdict analytics.
+Stickler is a command line tool that reviews code against named rules, checks a diff with a built in checker, and prints readings over verdicts that decision model routes recorded while judging a change set against those rules.
 
 <p align="center">
   <img alt="stickler terminal demo" src="media/money-shot.gif" width="840">
