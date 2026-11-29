@@ -728,7 +728,12 @@ fn a_line_break_file_name_splits_no_flag_line_through_the_library() {
 /// flags the reading states, and a reading built by hand
 /// prints them in that relation, so the counts it was
 /// handed never stand. Before the closure the rendering
-/// printed the handed counts whole.
+/// printed the handed counts whole. The flag groups of
+/// the same rendering stand asserted whole in their own
+/// slices beside the closing under CK-68, so a build that
+/// moves a line within a group or stands a line of a
+/// group twice fails at the group it touches, where the
+/// closing counts stand unchanged.
 #[test]
 fn a_hand_built_split_prints_the_counts_of_its_flags() {
     let flag = |first: &'static str, second: &'static str, joint: &'static str| SplitFlag {
@@ -758,4 +763,21 @@ fn a_hand_built_split_prints_the_counts_of_its_flags() {
     assert!(out.contains("Routes agree, 1\n"), "{out}");
     assert!(out.contains("Routes differ, 1\n"), "{out}");
     assert!(out.contains("Joint differs from a route, 1\n"), "{out}");
+    let flag_groups: [&str; 2] = [
+        "app.py, line 4, near placeholder name\nFirst route, stickler\nSecond route, stickler\nJoint, stickler",
+        "app.py, line 4, near placeholder name\nFirst route, stickler\nSecond route, clean\nJoint, clean",
+    ];
+    let parts: Vec<&str> = out.split("\n\n").collect();
+    let groups = &parts[1..parts.len() - 1];
+    assert_eq!(
+        groups.len(),
+        flag_groups.len(),
+        "the split output stands in its flag groups\n{out}"
+    );
+    for (index, group) in flag_groups.iter().enumerate() {
+        assert_eq!(
+            groups[index], *group,
+            "the split flag group stands whole in its own slice\n{out}"
+        );
+    }
 }

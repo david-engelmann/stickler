@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use Stickler in research or engineering benchmarks, please cite this software."
 type: software
 title: "Stickler"
-abstract: "Stickler is a deterministic Python diff reviewer and recorded LLM verdict reader written in Rust."
+abstract: "Stickler is a command line tool that reviews code against named rules, checks a diff with a built in checker, and prints readings over verdicts that decision model routes recorded while judging a change set against those rules."
 authors:
   - family-names: "Engelmann"
     given-names: "David"
