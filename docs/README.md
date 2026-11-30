@@ -11,8 +11,10 @@
 Stickler is a command line tool that reviews code against named rules, checks a diff with a built in checker, and prints readings over verdicts that decision model routes recorded while judging a change set against those rules.
 
 <p align="center">
-  <img alt="stickler terminal demo" src="media/money-shot.gif" width="840">
+  <img alt="stickler checking two example diffs and reading a contested set" src="media/money-shot.gif" width="840">
 </p>
+
+The demo above is a recorded session of real stickler runs over the files under examples. [DEMO.md](DEMO.md) shows how to record it again.
 
 ## Documentation Map
 
@@ -24,6 +26,7 @@ Stickler is a command line tool that reviews code against named rules, checks a 
 | [COMPARISON.md](COMPARISON.md) | Spectacle Line 5-tool boundary matrix and comparison against cloud eval SaaS and scripts |
 | [PERFORMANCE.md](PERFORMANCE.md) | Measured release binary size, sub-100ms benchmark latencies, and parser memory bounds |
 | [FAQ.md](FAQ.md) | Scope boundaries, exit codes (`0`, `1`, `2`, `120`), determinism, and troubleshooting |
+| [DEMO.md](DEMO.md) | How the terminal demo is recorded from real stickler runs and rendered as a GIF |
 | [../FORMATS.md](../FORMATS.md) | Normative version 1 JSON and text input schemas, field rules, and minimal examples |
 | [../schemas/](../schemas/) | Draft 2020-12 JSON Schema definitions (`*.schema.json`) for IDE autocomplete and CI validation |
 | [../completions/](../completions/) | Ready-to-source `bash`, `zsh`, `fish`, and `PowerShell` tab-completion scripts |
