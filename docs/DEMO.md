@@ -1,6 +1,6 @@
 # Recording the terminal demo
 
-The animation at [media/money-shot.gif](media/money-shot.gif) is rendered from [media/demo.cast](media/demo.cast), a recording of [media/demo-session.sh](media/demo-session.sh) running the stickler binary over the files under examples. Every line of output in it was printed by stickler during the recording, and nothing in it is drawn by hand.
+The animation at [media/money-shot.gif](media/money-shot.gif) is rendered from [media/demo.cast](media/demo.cast), a recording of [media/demo-session.sh](media/demo-session.sh) running the stickler binary over the files under examples. Every review and reading in it was printed by stickler during the recording. The script adds the typed prompts, and the exit lines come from an `echo` after each check. Nothing in it is drawn by hand.
 
 The session runs three commands.
 
