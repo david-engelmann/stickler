@@ -721,7 +721,12 @@ fn a_line_break_file_name_splits_no_flag_line_through_the_library() {
 /// counts of the flags it states and its closing counts
 /// as the sums over the sections it states, and the
 /// counts it was handed never stand, nor does a handed
-/// pattern name holding a line break print.
+/// pattern name holding a line break print. The sections
+/// of the same rendering stand asserted whole in their
+/// own slices beside the closing under CK-70, so a build
+/// that moves a line within a section or stands a line of
+/// a section twice fails at the section it touches, where
+/// the closing counts stand unchanged.
 #[test]
 fn a_hand_built_reading_prints_the_counts_of_its_sections() {
     let reading = PatternReading {
@@ -752,4 +757,19 @@ fn a_hand_built_reading_prints_the_counts_of_its_sections() {
         ["Sets read, 1", "Flags read, 1", "Contested flags, 1"],
         "{out}"
     );
+    let sections: [&str; 1] =
+        ["Pattern, \napp.py, line 4, set only set\nFlags read, 1\nContested, 1"];
+    let parts: Vec<&str> = out.split("\n\n").collect();
+    let blocks = &parts[1..parts.len() - 1];
+    assert_eq!(
+        blocks.len(),
+        sections.len(),
+        "the pattern output stands in its sections\n{out}"
+    );
+    for (index, section) in sections.iter().enumerate() {
+        assert_eq!(
+            blocks[index], *section,
+            "the pattern section stands whole in its own slice\n{out}"
+        );
+    }
 }
