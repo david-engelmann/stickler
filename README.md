@@ -44,6 +44,75 @@ Flags read, 18
 Contested flags, 2
 ```
 
+## Try it
+
+From a clone with Rust `1.80` or newer, build stickler and check the example diff that ships with the repo.
+
+```sh
+git clone https://github.com/david-engelmann/stickler.git
+cd stickler
+cargo run --release --quiet --bin stickler -- check examples/smelly.diff
+```
+
+```text
+Review of smelly.diff
+Verdict, sent back
+Objections, 2
+
+Objection 1, smell
+Flaw, The added line catches every exception with a bare except clause
+Standard, A handler names the failures it expects so the failures nobody expected still rise where they can be seen
+Rewrite,     except Exception:
+
+Objection 2, smell
+Flaw, The added line sends diagnostics through a print call
+Standard, Diagnostics travel through the logging module so they can be levelled, filtered, and silenced
+Rewrite,         logger.debug(total)
+```
+
+The command exits with status 1 because the review sends the diff back. A diff with no objections, such as examples/clean.diff, exits with status 0, so the check command can gate a CI job.
+
+<p align="center">
+  <img alt="stickler checking two example diffs and reading a contested set" src="docs/media/money-shot.gif" width="840">
+</p>
+
+The animation is a recorded session of real stickler runs over the files under examples. [docs/DEMO.md](docs/DEMO.md) shows how to record it again.
+
+## Scope
+
+| Stickler does | Stickler does not |
+| --- | --- |
+| Check a unified diff against six built in rules written for Python code | Read a rules file or take rules of your own |
+| Print one plain text rendering per command, from one input file | Write to, fix, or reformat the files it reads |
+| Run offline, with every command reading local files only | Call a model, an API, or the network |
+| Print readings over verdicts that model routes recorded earlier, committed as JSON under examples | Run a model to produce new verdicts |
+| Exit 0 for an accepted diff and 1 for a diff sent back, with the full list of exit codes in docs/FAQ.md | Parse the language of a diff, since the checker reads each diff line as text |
+
+## Related tools
+
+Stickler has four sibling command line tools.
+
+| Tool | What it does |
+| --- | --- |
+| [deadheat](https://github.com/david-engelmann/deadheat) | Races two attempts at the same task, one attempt per model, and decides the winner from the recorded results |
+| [grandjury](https://github.com/david-engelmann/grandjury) | Aggregates recorded answers to a question and prints readings over them |
+| [myriad](https://github.com/david-engelmann/myriad) | Reads logs of branching investigations of a question and prints readings over them |
+| [paceghost](https://github.com/david-engelmann/paceghost) | Reads recorded task runs and field days from local files and prints reports over them |
+
+## Documentation
+
+| Document | What it covers |
+| --- | --- |
+| [docs/README.md](docs/README.md) | The documentation map |
+| [docs/GUIDE.md](docs/GUIDE.md) | Installation, a walkthrough, and the command matrix |
+| [docs/COOKBOOK.md](docs/COOKBOOK.md) | A pipeline across stickler and its sibling tools, and the reusable GitHub Action |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | The processing pipeline and the module map |
+| [docs/FAQ.md](docs/FAQ.md) | Scope, exit codes, and troubleshooting |
+| [docs/DEMO.md](docs/DEMO.md) | How the terminal demo is recorded and rendered |
+| [FORMATS.md](FORMATS.md) | The version 1 input formats |
+| [CONTRACT.md](CONTRACT.md) | The behavioural specification and the obligations of each round |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
+
 ## Install
 
 Install a prebuilt release binary on Linux or macOS, install via `cargo binstall`, or build from source on Rust `1.80` or newer.
