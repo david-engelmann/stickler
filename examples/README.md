@@ -4,7 +4,7 @@ Every file here is synthetic and written for this repo. The JSON inputs carry ve
 
 ## Check that every example still runs as written
 
-From the root of a clone, put a built stickler on PATH and run the check script. It runs each command in the table below and compares its output and exit status with the committed `.txt` file.
+From the root of a clone, put a built stickler on PATH and run the check script. It runs each command in the table below. Where a committed `.txt` output exists it compares the output and the exit status, and for the three `check` commands it compares the exit status.
 
 ```sh
 cargo build --release --bin stickler
@@ -12,10 +12,10 @@ PATH="$PWD/target/release:$PATH" examples/check.sh
 ```
 
 ```text
-examples matching, 23 of 23
+examples matching, 26 of 26
 ```
 
-The script exits with status 0 when every output matches and status 1 when any differs, naming each command whose output changed.
+The script exits with status 0 when every output matches and status 1 when any differs, naming each command whose output or exit status changed.
 
 ## The examples and their commands
 

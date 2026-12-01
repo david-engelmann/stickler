@@ -7,8 +7,11 @@ cd "$(dirname "$0")/.."
 bin="${STICKLER:-stickler}"
 command -v "$bin" >/dev/null || { echo "stickler not found, set STICKLER or put it on PATH" >&2; exit 2; }
 
-# command, input, committed output, expected exit status
+# command, input, committed output (- for none), expected exit status
 cases='
+check smelly.diff - 1
+check clean.diff - 0
+check large_check.diff - 1
 borderline borderline.json borderline.txt 0
 categories categories.json categories.txt 0
 census census.json census.txt 0
@@ -38,13 +41,18 @@ pass=0
 fail=0
 while read -r cmd input golden want; do
   [ -z "$cmd" ] && continue
-  out="$("$bin" "$cmd" "examples/$input"; echo "exit $?")"
-  expected="$(cat "examples/$golden"; echo "exit $want")"
+  if [ "$golden" = "-" ]; then
+    out="$("$bin" "$cmd" "examples/$input" >/dev/null; echo "exit $?")"
+    expected="exit $want"
+  else
+    out="$("$bin" "$cmd" "examples/$input"; echo "exit $?")"
+    expected="$(cat "examples/$golden"; echo "exit $want")"
+  fi
   if [ "$out" = "$expected" ]; then
     pass=$((pass + 1))
   else
     fail=$((fail + 1))
-    echo "differs, stickler $cmd examples/$input against examples/$golden"
+    echo "differs, stickler $cmd examples/$input against ${golden/#-/its exit status}"
   fi
 done <<< "$cases"
 
