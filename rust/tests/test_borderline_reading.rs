@@ -443,7 +443,15 @@ fn the_example_matches_its_golden_through_the_library() {
 /// flag line, or closing line is forged. Before the
 /// closure a handed reading printed each raw, as the
 /// set review rendering printed its judgement, flag,
-/// and verdict fields before FIX-CK-23.
+/// and verdict fields before FIX-CK-23. The
+/// sections of the same rendering stand asserted
+/// whole in their own slices beside the closing,
+/// the closing standing asserted whole as the
+/// rendering's last part under CK-72, so a build
+/// that moves a line within a section or stands a
+/// line of a section twice fails at the section it
+/// touches, where the closing counts stand
+/// unchanged.
 #[test]
 fn a_line_break_in_a_hand_built_reading_forges_no_section_flag_or_closing_line() {
     let reading = BorderlineReading {
@@ -494,4 +502,23 @@ fn a_line_break_in_a_hand_built_reading_forges_no_section_flag_or_closing_line()
         "{rendered}"
     );
     assert!(!rendered.contains("evil.py"), "{rendered}");
+    let sections: [&str; 1] = ["Set, \nBorderline, 1\n, line 4, , , "];
+    let parts: Vec<&str> = rendered.split("\n\n").collect();
+    let blocks = &parts[1..parts.len() - 1];
+    assert_eq!(
+        blocks.len(),
+        sections.len(),
+        "the borderline output stands in its sections\n{rendered}"
+    );
+    for (index, section) in sections.iter().enumerate() {
+        assert_eq!(
+            blocks[index], *section,
+            "the borderline section stands whole in its own slice\n{rendered}"
+        );
+    }
+    assert_eq!(
+        parts[parts.len() - 1],
+        "Sets standing, 1\nBorderline flags, 1\nSets read, 1\n",
+        "the borderline closing stands whole as the last part\n{rendered}"
+    );
 }
