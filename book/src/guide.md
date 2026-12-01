@@ -4,22 +4,7 @@ Stickler is a command line tool that reviews code against named rules, checks a 
 
 ## Installation
 
-### Prebuilt binary (Linux and macOS)
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/stickler/main/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
-```
-
-Pass `--to <DIR>` (for example `sh -s -- --to /usr/local/bin`) to install somewhere other than `$HOME/.local/bin`, and ensure the destination directory stands on `PATH`.
-
-### Cargo Binstall
-
-```sh
-cargo binstall stickler
-```
-
-### Build from source
+Build from source on Rust `1.80` or newer. No release binaries or crates.io package are published yet, so the install script and `cargo binstall` have nothing to fetch until a release with binaries exists.
 
 ```sh
 git clone https://github.com/david-engelmann/stickler.git

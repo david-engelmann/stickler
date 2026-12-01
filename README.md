@@ -2,47 +2,9 @@
 
 Stickler is a command line tool that reviews code against named rules, checks a diff with a built in checker, and prints readings over verdicts that decision model routes recorded while judging a change set against those rules.
 
-Stickler takes one file per command and prints one rendering, checking `11,541` Python diffs per second from a `1039 KiB` standalone binary. Every command runs offline, and no command calls a model. The recorded verdicts the readings run over were produced in earlier rounds by the routes they name and stand committed under examples as fixtures.
+Stickler takes one file per command and prints one rendering. Every command runs offline, and no command calls a model. The recorded verdicts the readings run over were produced in earlier rounds by the routes they name and stand committed under examples as fixtures.
 
 [![ci](https://github.com/david-engelmann/stickler/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/stickler/actions/workflows/ci.yml) [![cross-platform](https://github.com/david-engelmann/stickler/actions/workflows/cross-platform.yml/badge.svg)](https://github.com/david-engelmann/stickler/actions/workflows/cross-platform.yml) [![docs](https://github.com/david-engelmann/stickler/actions/workflows/docs.yml/badge.svg)](https://github.com/david-engelmann/stickler/actions/workflows/docs.yml) [![MIT license](https://img.shields.io/badge/license-MIT-c25e00.svg)](LICENSE)
-
-```text
-Pattern
-
-Pattern, near placeholder name
-harvest.py, line 6, set pilot set
-harvest.py, line 7, set pilot set
-sorting.py, line 6, set pilot set
-sorting.py, line 11, set pilot set
-sorting.py, line 12, set pilot set
-ledger.py, line 6, set constructed round 4 example
-ledger.py, line 7, set constructed round 4 example
-cache.py, line 15, set constructed round 4 example
-cache.py, line 19, set constructed round 4 example
-Flags read, 9
-Contested, 2
-
-Pattern, broad handler
-harvest.py, line 12, set pilot set
-harvest.py, line 18, set pilot set
-sorting.py, line 15, set pilot set
-cache.py, line 10, set constructed round 4 example
-Flags read, 4
-Contested, 0
-
-Pattern, shared member default
-windows.py, line 6, set pilot set
-windows.py, line 10, set pilot set
-windows.py, line 14, set pilot set
-windows.py, line 18, set pilot set
-cache.py, line 7, set constructed round 4 example
-Flags read, 5
-Contested, 0
-
-Sets read, 3
-Flags read, 18
-Contested flags, 2
-```
 
 ## Try it
 
@@ -109,22 +71,19 @@ Stickler has four sibling command line tools.
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | The processing pipeline and the module map |
 | [docs/FAQ.md](docs/FAQ.md) | Scope, exit codes, and troubleshooting |
 | [docs/DEMO.md](docs/DEMO.md) | How the terminal demo is recorded and rendered |
+| [docs/COMPARISON.md](docs/COMPARISON.md) | How stickler differs from its sibling tools and from hosted eval services |
+| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | Recorded binary size and timing figures |
+| [examples/README.md](examples/README.md) | The example inputs, the command for each, and a script that checks every committed output |
 | [FORMATS.md](FORMATS.md) | The version 1 input formats |
 | [CONTRACT.md](CONTRACT.md) | The behavioural specification and the obligations of each round |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
+| [schemas/](schemas/) | JSON Schema files for the change set, collection, rejudged, review, and split forms |
+| [man/stickler.1](man/stickler.1) | The manual page |
+| [completions/](completions/) | Shell completion scripts for bash, zsh, fish, and PowerShell |
 
 ## Install
 
-Install a prebuilt release binary on Linux or macOS, install via `cargo binstall`, or build from source on Rust `1.80` or newer.
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/stickler/main/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
-```
-
-```sh
-cargo binstall stickler
-```
+Build from source on Rust `1.80` or newer. No release binaries or crates.io package are published yet, so the install script and `cargo binstall` have nothing to fetch.
 
 ```sh
 git clone https://github.com/david-engelmann/stickler.git
