@@ -573,7 +573,13 @@ fn the_example_sections_stand_hand_checked() {
 /// forged. Before the closure a handed reading printed
 /// each raw, as the census, contested, and pattern
 /// renderings printed theirs before FIX-CK-20 and
-/// FIX-CK-21.
+/// FIX-CK-21. The sections of the same rendering stand
+/// asserted whole in their own slices beside the
+/// closing, the closing standing asserted whole as the
+/// rendering's last part under CK-71, so a build that
+/// moves a line within a section or stands a line of a
+/// section twice fails at the section it touches, where
+/// the closing counts stand unchanged.
 #[test]
 fn a_line_break_in_a_hand_built_reading_forges_no_file_line() {
     let reading = FilesReading {
@@ -606,4 +612,23 @@ fn a_line_break_in_a_hand_built_reading_forges_no_file_line() {
         "{rendered}"
     );
     assert!(!rendered.contains("evil.py"), "{rendered}");
+    let sections: [&str; 1] = ["File, \nline 4, , set \nFlags read, 1\nContested, 0"];
+    let parts: Vec<&str> = rendered.split("\n\n").collect();
+    let blocks = &parts[1..parts.len() - 1];
+    assert_eq!(
+        blocks.len(),
+        sections.len(),
+        "the files output stands in its sections\n{rendered}"
+    );
+    for (index, section) in sections.iter().enumerate() {
+        assert_eq!(
+            blocks[index], *section,
+            "the files section stands whole in its own slice\n{rendered}"
+        );
+    }
+    assert_eq!(
+        parts[parts.len() - 1],
+        "Sets read, 1\nFiles read, 1\nFlags read, 1\nContested flags, 0\n",
+        "the files closing stands whole as the last part\n{rendered}"
+    );
 }
