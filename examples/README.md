@@ -1,0 +1,38 @@
+# Examples
+
+Every file in this directory is synthetic and written for this repository. The JSON inputs hold verdicts that decision model routes recorded in earlier rounds, so every command below runs offline and opens no network socket.
+
+## Verify every example output
+
+Build the release binary from the root of a clone and run `examples/verify.sh` to execute all twenty-six example checks and compare every committed `.txt` output and exit status byte for byte.
+
+```sh
+cargo build --release --bin stickler
+bash examples/verify.sh
+```
+
+```text
+examples matching, 26 of 26
+```
+
+The script exits with status `0` when every output and exit code matches, status `1` when any output or exit code differs, and status `2` when an explicit `STICKLER=/path/to/stickler` override is not executable or building `stickler` fails.
+
+## Example inputs and commands
+
+| Command | Input | Committed output | Exit status |
+| --- | --- | --- | --- |
+| `stickler check` | `smelly.diff` | shown in root `README.md` | `1` |
+| `stickler check` | `clean.diff` | none | `0` |
+| `stickler check` | `large_check.diff` | none | `1` |
+| `stickler render` | `recorded_review.json` | `recorded_review.txt` | `1` |
+| `stickler review` | `change_set.json` | `change_set_review.txt` | `1` |
+| `stickler review` | `borderline_review.json` | `borderline_review.txt` | `1` |
+| `stickler review` | `contested_set.json` | `contested_review.txt` | `1` |
+| `stickler review` | `rejudged_set.json` | `rejudged_set.txt` | `1` |
+| `stickler rejudged` | `rejudged.json` | `rejudged.txt` | `0` |
+| `stickler split` | `split.json` | `split.txt` | `0` |
+| `stickler files` | `files.json` | `files.txt` | `0` |
+
+The remaining fifteen collection and taxonomy readings (`census`, `contested`, `pattern`, `borderline`, `outcomes`, `verdicts`, `shapes`, `choices`, `categories`, `grounds`, `judgements`, `standings`, `states`, `flags`, and `models`) each read `examples/<command>.json`, print `examples/<command>.txt`, and exit with status `0`.
+
+The `*_collection.json` files, `large_collection.json`, `large_set.json`, `borderline_set.json`, and `verdicts/` hold supporting fixtures and recorded verdict envelopes exercised by the integration test suite. See [FORMATS.md](../FORMATS.md) for the normative version 1 schemas.

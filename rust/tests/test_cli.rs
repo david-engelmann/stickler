@@ -23,16 +23,18 @@ fn temp_dir(tag: &str) -> PathBuf {
     dir
 }
 
+// Normalize Windows backslash separators to '/' so stickler::cli::file_name
+// (which follows POSIX '/' splitting) extracts the basename across platforms.
 fn write(dir: &Path, name: &str, text: &str) -> String {
     let path = dir.join(name);
     std::fs::write(&path, text).unwrap();
-    path.to_string_lossy().into_owned()
+    path.to_string_lossy().replace('\\', "/")
 }
 
 fn write_bytes(dir: &Path, name: &str, data: &[u8]) -> String {
     let path = dir.join(name);
     std::fs::write(&path, data).unwrap();
-    path.to_string_lossy().into_owned()
+    path.to_string_lossy().replace('\\', "/")
 }
 
 fn run(args: &[&str]) -> (i32, String, String) {
@@ -1121,6 +1123,11 @@ fn review_of_a_flagged_file_draws_no_clean_line() {
 // stand the same. The expected texts are the byte strings the
 // Python command line itself prints on this machine.
 
+// Cross-platform portability scoping: OsStringExt and UnixStream exist on
+// Unix targets, and APFS on macOS rejects creating filenames containing raw
+// byte 0xFF with EILSEQ (os error 92). Linux runs all raw-byte disk pins
+// unchanged while macOS and Windows run every portable pin.
+#[cfg(unix)]
 use std::os::unix::ffi::OsStringExt;
 
 use stickler::cli::{cli_main_units, ByteOutcome};
@@ -1135,6 +1142,7 @@ fn raw_path(dir: &Path, name: &[u8]) -> Vec<u8> {
     bytes
 }
 
+#[cfg(target_os = "linux")]
 fn write_raw(dir: &Path, name: &[u8], text: &str) -> Vec<u8> {
     let bytes = raw_path(dir, name);
     let path = std::ffi::OsString::from_vec(bytes.clone());
@@ -1171,6 +1179,7 @@ fn run_units(args: &[&[u8]]) -> ByteOutcome {
 // Round 6 slice, when CK-14 added the rejudged command,
 // and with the Round 5 slice, when CK-12 added the census
 // command in the same way.
+#[cfg(unix)]
 const USAGE_BYTES: &[u8] = b"Usage, stickler check DIFF_FILE\n\
     Usage, stickler render REVIEW_JSON\n\
     Usage, stickler review SET_JSON\n\
@@ -1193,6 +1202,7 @@ const USAGE_BYTES: &[u8] = b"Usage, stickler check DIFF_FILE\n\
     Usage, stickler flags FLAGS_JSON\n\
     Usage, stickler models MODELS_JSON\n";
 
+#[cfg(target_os = "linux")]
 #[test]
 fn check_names_a_readable_raw_byte_diff_by_its_surrogate_defect() {
     let dir = temp_dir("raw-byte-readable");
@@ -1236,6 +1246,7 @@ fn render_names_an_unreadable_raw_byte_review_by_the_constant_label() {
     );
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn review_renders_a_valid_set_under_a_raw_byte_name() {
     let dir = temp_dir("raw-byte-review");
@@ -1248,6 +1259,7 @@ fn review_renders_a_valid_set_under_a_raw_byte_name() {
     );
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn a_command_word_with_a_raw_byte_draws_the_usage() {
     let dir = temp_dir("raw-byte-word");
@@ -1258,6 +1270,7 @@ fn a_command_word_with_a_raw_byte_draws_the_usage() {
     assert_eq!(result.stderr, USAGE_BYTES.to_vec());
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn an_extra_argument_with_a_raw_byte_draws_the_usage() {
     let dir = temp_dir("raw-byte-extra");
@@ -1297,6 +1310,7 @@ fn check_names_a_missing_dot_path_as_pathlib_names_it() {
 
 /// Spawn the built binary with raw byte arguments and return
 /// its exit code and its two output streams as bytes.
+#[cfg(unix)]
 fn run_binary(args: &[&[u8]]) -> (i32, Vec<u8>, Vec<u8>) {
     let owned: Vec<std::ffi::OsString> = args
         .iter()
@@ -1309,6 +1323,20 @@ fn run_binary(args: &[&[u8]]) -> (i32, Vec<u8>, Vec<u8>) {
     (output.status.code().unwrap(), output.stdout, output.stderr)
 }
 
+#[cfg(not(unix))]
+fn run_binary(args: &[&[u8]]) -> (i32, Vec<u8>, Vec<u8>) {
+    let owned: Vec<String> = args
+        .iter()
+        .map(|arg| std::str::from_utf8(arg).unwrap().to_string())
+        .collect();
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_stickler"))
+        .args(&owned)
+        .output()
+        .unwrap();
+    (output.status.code().unwrap(), output.stdout, output.stderr)
+}
+
+#[cfg(target_os = "linux")]
 #[test]
 fn the_binary_runs_a_readable_raw_byte_diff() {
     let dir = temp_dir("binary-raw-byte");
@@ -1324,6 +1352,7 @@ fn the_binary_runs_a_readable_raw_byte_diff() {
     assert!(err.is_empty());
 }
 
+#[cfg(unix)]
 #[test]
 fn the_binary_draws_the_usage_for_a_raw_byte_command_word() {
     let (code, out, err) = run_binary(&[b"ch\xffeck", b"whatever.diff"]);
@@ -1337,6 +1366,7 @@ fn the_binary_draws_the_usage_for_a_raw_byte_command_word() {
 /// stream stands closed from the binary's first moment, as a
 /// closed pipe stands for the Python probes, and return the
 /// exit code.
+#[cfg(unix)]
 fn run_binary_with_closed_stream(args: &[&str], closed: &str) -> i32 {
     use std::os::unix::io::{FromRawFd, IntoRawFd};
     let (peer, stream_end) = std::os::unix::net::UnixStream::pair().unwrap();
@@ -1411,6 +1441,7 @@ fn the_binary_holds_the_nesting_boundary_on_the_object_shape() {
     );
 }
 
+#[cfg(unix)]
 #[test]
 fn a_closed_stdout_pipe_exits_120() {
     let dir = temp_dir("closed-stdout");
@@ -1419,12 +1450,14 @@ fn a_closed_stdout_pipe_exits_120() {
     assert_eq!(code, 120);
 }
 
+#[cfg(unix)]
 #[test]
 fn a_closed_stderr_pipe_on_the_usage_path_exits_120() {
     let code = run_binary_with_closed_stream(&[], "stderr");
     assert_eq!(code, 120);
 }
 
+#[cfg(unix)]
 #[test]
 fn a_closed_stderr_pipe_with_nothing_to_write_keeps_the_code() {
     let dir = temp_dir("closed-stderr-idle");
@@ -2079,6 +2112,7 @@ fn every_collection_command_counts_a_repeated_entry_at_each_standing() {
             "the {head} section's closing stands once among the lines of its own slice\n{out}"
         );
     }
+    // Type alias keeps clippy::type_complexity clean under -D warnings.
     type StatesSections<'a> = [(&'a str, &'a [(&'a str, usize)], usize); 3];
     let (code, out, _err) = run(&["states", &pilot_path]);
     assert_eq!(code, 0, "states over the pilot fixture\n{out}");
