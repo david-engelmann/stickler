@@ -1,37 +1,37 @@
 # Examples
 
-Every file here is synthetic and written for this repo. The JSON inputs carry verdicts that model routes recorded in earlier rounds, so every command below runs offline and calls no model.
+Every file in this directory is synthetic and written for this repository. The JSON inputs hold verdicts that decision model routes recorded in earlier rounds, so every command below runs offline and opens no network socket.
 
-## Check that every example still runs as written
+## Verify every example output
 
-From the root of a clone, put a built stickler on PATH and run the check script. It runs each command in the table below. Where a committed `.txt` output exists it compares the output and the exit status, and for the three `check` commands it compares the exit status.
+Build the release binary from the root of a clone and run `examples/verify.sh` to execute all twenty-six example checks and compare every committed `.txt` output and exit status byte for byte.
 
 ```sh
 cargo build --release --bin stickler
-PATH="$PWD/target/release:$PATH" examples/check.sh
+bash examples/verify.sh
 ```
 
 ```text
 examples matching, 26 of 26
 ```
 
-The script exits with status 0 when every output matches and status 1 when any differs, naming each command whose output or exit status changed.
+The script exits with status `0` when every output and exit code matches, status `1` when any output or exit code differs, and status `2` when an explicit `STICKLER=/path/to/stickler` override is not executable or building `stickler` fails.
 
-## The examples and their commands
+## Example inputs and commands
 
 | Command | Input | Committed output | Exit status |
 | --- | --- | --- | --- |
-| `stickler check` | `smelly.diff` | none, shown in the README | 1 |
-| `stickler check` | `clean.diff` | none | 0 |
-| `stickler check` | `large_check.diff` | none | 1 |
-| `stickler render` | `recorded_review.json` | `recorded_review.txt` | 1 |
-| `stickler review` | `change_set.json` | `change_set_review.txt` | 1 |
-| `stickler review` | `borderline_review.json` | `borderline_review.txt` | 1 |
-| `stickler review` | `contested_set.json` | `contested_review.txt` | 1 |
-| `stickler review` | `rejudged_set.json` | `rejudged_set.txt` | 1 |
-| `stickler rejudged` | `rejudged.json` | `rejudged.txt` | 0 |
-| `stickler split` | `split.json` | `split.txt` | 0 |
-| `stickler files` | `files.json` | `files.txt` | 0 |
+| `stickler check` | `smelly.diff` | shown in root `README.md` | `1` |
+| `stickler check` | `clean.diff` | none | `0` |
+| `stickler check` | `large_check.diff` | none | `1` |
+| `stickler render` | `recorded_review.json` | `recorded_review.txt` | `1` |
+| `stickler review` | `change_set.json` | `change_set_review.txt` | `1` |
+| `stickler review` | `borderline_review.json` | `borderline_review.txt` | `1` |
+| `stickler review` | `contested_set.json` | `contested_review.txt` | `1` |
+| `stickler review` | `rejudged_set.json` | `rejudged_set.txt` | `1` |
+| `stickler rejudged` | `rejudged.json` | `rejudged.txt` | `0` |
+| `stickler split` | `split.json` | `split.txt` | `0` |
+| `stickler files` | `files.json` | `files.txt` | `0` |
 
 ## Sample captured output
 
@@ -80,8 +80,8 @@ Contested flags, 2
 Sets with contested flags, 1
 ```
 
-A live release build of the binary reprinted both of these byte for byte against the committed files. `examples/check.sh` compares every committed `.txt` output and exit status the same way.
+A live release build of the binary reprinted both of these byte for byte against the committed files. `examples/verify.sh` compares every committed `.txt` output and exit status the same way.
 
-The remaining fifteen commands, `census`, `contested`, `pattern`, `borderline`, `outcomes`, `verdicts`, `shapes`, `choices`, `categories`, `grounds`, `judgements`, `standings`, `states`, `flags`, and `models`, each read the file named after the command, such as `stickler pattern examples/pattern.json`, and print the `.txt` file of the same name. Each of them exits with status 0.
+The remaining fifteen collection and taxonomy readings (`census`, `contested`, `pattern`, `borderline`, `outcomes`, `verdicts`, `shapes`, `choices`, `categories`, `grounds`, `judgements`, `standings`, `states`, `flags`, and `models`) each read `examples/<command>.json`, print `examples/<command>.txt`, and exit with status `0`.
 
-The `*_collection.json` files, `large_collection.json`, `large_set.json`, `borderline_set.json`, and the `verdicts/` folder hold further inputs and the recorded verdict envelopes that the test suite reads.
+The `*_collection.json` files, `large_collection.json`, `large_set.json`, `borderline_set.json`, and `verdicts/` hold supporting fixtures and recorded verdict envelopes exercised by the integration test suite. See [FORMATS.md](../FORMATS.md) for the normative version 1 schemas.

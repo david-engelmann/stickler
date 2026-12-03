@@ -6,7 +6,7 @@ rust-version = "1.80"
 description = "Stickler is a command line tool that reviews code against named rules, checks a diff with a built in checker, and prints readings over verdicts that decision model routes recorded while judging a change set against those rules."
 license = "MIT"
 repository = "https://github.com/david-engelmann/stickler"
-homepage = "https://github.com/david-engelmann/stickler"
+homepage = "https://david-engelmann.github.io/stickler/"
 documentation = "https://docs.rs/stickler"
 readme = "README.md"
 keywords = ["cli", "code-review", "diff", "linter", "agents"]
@@ -45,6 +45,10 @@ path = "rust/src/main.rs"
 [[bin]]
 name = "codepoint_scan"
 path = "rust/src/bin/codepoint_scan.rs"
+
+[[example]]
+name = "quickstart"
+path = "rust/examples/quickstart.rs"
 
 [[test]]
 name = "test_borderline"

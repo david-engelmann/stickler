@@ -38,6 +38,13 @@ The command exits with status 1 because the review sends the diff back. A diff w
   <img alt="stickler checking two example diffs and reading a contested set" src="docs/media/money-shot.gif" width="840">
 </p>
 
+To exercise the typed Rust library API in memory or verify every shipped example against its golden output, run these two commands from the same checkout.
+
+```sh
+cargo run --quiet --example quickstart
+bash examples/verify.sh
+```
+
 The animation is a recorded session of real stickler runs over the files under examples. [docs/DEMO.md](docs/DEMO.md) shows how to record it again.
 
 ## Scope
@@ -52,7 +59,7 @@ The animation is a recorded session of real stickler runs over the files under e
 
 ## Related tools
 
-Stickler has four sibling command line tools.
+Stickler is the static diff gate and multi-route verdict arbitrator in the five-tool Spectacle Line. Read [docs/THESIS.md](docs/THESIS.md) for how the five tools compose.
 
 | Tool | What it does |
 | --- | --- |
@@ -83,12 +90,27 @@ Stickler has four sibling command line tools.
 
 ## Install
 
-Build from source on Rust `1.80` or newer. No release binaries or crates.io package are published yet, so the install script and `cargo binstall` have nothing to fetch.
+Install directly from GitHub or build from a local checkout on Rust `1.80` or newer.
+
+```sh
+cargo install --git https://github.com/david-engelmann/stickler --bin stickler --locked
+```
 
 ```sh
 git clone https://github.com/david-engelmann/stickler.git
 cd stickler
 cargo install --path . --bin stickler --locked
+```
+
+Prebuilt release binaries on Linux and macOS (`install.sh`) and `cargo binstall` activate when the `v0.2.0` GitHub Release is tagged.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/stickler/main/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+```sh
+cargo binstall stickler
 ```
 
 ## Quickstart
@@ -1578,6 +1600,12 @@ Seeded in October 2026. Setup has landed, and Rounds 1 to 49 have closed, with a
 
 ## Programme status
 
+- The Rust port has landed. It carries the behavior the Python package carried, checked against the same goldens, and the Python tree stands removed under PORT-9.
+- Local gate, cargo test, cargo fmt --check, and cargo clippy --all-targets -- -D warnings. CI runs the same commands.
+
+<details>
+<summary>Verification and round closure ledger (Rounds 1 to 49)</summary>
+
 - Contract, SETUP-1 to SETUP-4 and CK-1 to CK-6 met. CK-1 to CK-4 stand in full form in CONTRACT.md with the Round 1 repair amendments, and Round 1 closed on the merged slice 2 after three reviews, a repair pass, and an approving re-review.
 - Contract, CK-5 and CK-6 met. They stand in full form in CONTRACT.md with the Round 2 repair amendments, and Round 2 closed on the merged slice 3 after three reviews, a repair pass, and an approving re-review.
 - Slice 2 has landed. It carries the review core, the built in checker with its four named shapes, the shared rendering, and the check and render commands, all running offline on recorded or local input. The first slice is a strict review of one diff against named standards, objections named with the rewrite each one would accept.
@@ -1676,8 +1704,8 @@ Seeded in October 2026. Setup has landed, and Rounds 1 to 49 have closed, with a
 - Slice 49 has landed. It carries the file sections bound in their slices under CK-71, the hand built pin of FIX-CK-22 restated to assert each section of the files reading standing whole in its own slice, its lines standing equal in order to the lines CK-22 states for a section, asserted once per section over the sections of its fixture beside the closing the pin asserts whole as its last part, and no rendering moving.
 - Contract, CK-72 met. It stands in full form in CONTRACT.md, and Round 49 closed on the merged slice 50 after three reviews and the owner's verification, with the spec review approving the slice clean and the build record standing approved at one Observation on that axis, its hosted account naming the branch push run and its two gate runs where the head's full check list stands at nineteen runs, the family's thin accounting species with no figure wrong, the standards review approving the slice clean and the build record standing approved at one Observation on that axis at the same thin accounting seat, and the red team approving the slice clean and the build record standing approved at one Observation on that axis at the same thin accounting seat, its gate standing re-executed whole at 1,097 passed and 0 failed and three of the warm up legs standing re-executed at exactly their computed sets with the moved and duplicated parting confirmed from both directions, and CodeRabbit standing empty of findings on the slice's pull request at both of its lists read firsthand, so no dismissal rides this closure. CK-72 stands met by the restatement of the fencing pin of FIX-CK-23, a_line_break_in_a_hand_built_reading_forges_no_section_flag_or_closing_line in rust/tests/test_borderline_reading.rs, each section of the borderline reading standing asserted whole in its own slice, the slice standing as the section's own part of the output split on the blank line separator, the head part standing first and the closing part standing last, its lines standing equal in order to the lines CK-24 states for a section, the head line first, then the head count line, then the flag line, asserted once per section over the hand built fixture of that pin beside the closing the pin asserts whole as the rendering's last part, with three assertions standing added, the one section count, the one whole slice and the one whole closing, the closing assertion standing added in its whole part form against the loose form standing there before, as the formulation's one named parting from CK-71, priced into the obligation's own text, the pin's comment standing restated at its tail alone, and no assertion the pin already carries moving, and no rendering moving, and no production code, no fixture and no golden moving anywhere in the round. The slice stands as pull request 153 merged at e6d57eec, with main's tree standing verified equal to the slice tree 88a0b2fe at the owner firsthand, and the census standing at 1097. The design took the borderline sections into the obligation on the contract's sequence reaching the borderline reading next after the file sections of CK-71, with the rejudged pair groups standing bound under CK-67, the split flag groups standing bound under CK-68, the contested set blocks standing bound under CK-69, the pattern sections standing bound under CK-70 and the file sections standing bound under CK-71 with Round 48 closed, and a formulation for its sections standing designed at the fencing pin of the borderline reading's own file and worked in the open, computed the section by execution over the hand built pin's fixture at one section standing at three lines and 34 characters and its closing standing at 50 characters with the trailing newline standing inside it, a second probe section standing at 196 characters over four lines with the closing sums standing as CK-24 states, priced its discrimination splits pin by pin over the base tree, the slice tree and the candidate legs, the base splits standing executed at its desk, the moved base leg standing at 1,091 passed and 4 failed and the duplicated base leg standing at 1,092 passed and 3 failed, the two sets parting at exactly one pin, every_collection_command_counts_a_repeated_entry_at_each_standing falling under the moved leg alone because its slice assertions under CK-65 read the head count line at the second seat of its slice, which the duplicated head line does not move and the moved head line leaves, the shared three standing at a_set_holding_no_borderline_flag_stands_no_section and the two example golden pins, took its persisted section standing terminated at 2,176 characters, the cure for the Round 42 section's unterminated seat standing taken for the seventh round running, persisted the assembled contract at 401,618 characters, persisted all three status forms with the Round 48 desk's missing built form standing cured at its desk, desk checked the status step against the shipped family form at the slice head, and charged the construction in the family's commit order, the verdicts closings over the constructed fixture standing declined again on the one closing push computation, the categories head order standing declined a twentieth time on its verified unmoved evidence, FIX-CK-27 standing declined again with all three of its reopen triggers standing unmet and verified at five call sites at the head, the already bound closings and groups standing declined as bound under CK-57 through CK-71, the remaining collection readings' sections standing declined behind the borderline sections on the sequence, and the launch product surface standing declined on priced evidence, the .py and .pyi header filtering standing against the shipped walk judging every added line as text with no file gate and the git diff stdin ingestion standing at no place in the contract, in rust/src/cli.rs or in rust/src/checker.rs, and FIX-CK-33 standing free with no repair arising. The build verified the premise at its own hand whole over ground fetched at 254 of 254 blobs with every SHA-1 asserted, constructed the slice in seven commits in the family's order, the expressly empty steps standing proven by tree hash identity at every stage, the status step seating the standing line in its open form and the slice 50 line in its built form, the round 4 chain's slice 50 segment standing appended by mirroring the slice 49 segment seat for seat with no standing line reflowed and its count assertion restated from zero to one, the formatting adoption standing at one seat, the obligations pin's second anchor assertion standing adopted in the formatter's own output where the constructed setup text parted from it and both texts standing byte identical to the formatter's output after it, and its warm up standing executed whole as the stopping rule, the two plain controls and the six charged legs standing at their counted attempts with the two fault killed first runs standing as no counted execution, the gate standing executed over the pushed head's freshly fetched tree at 1,097 passed and 0 failed with fmt and clippy clean, and the hosted ci run standing completed success. The formatting proof stands executed at this closure over the constructed setup text in stdin mode at the crate's edition with the head setup text as control. The warm up stands executed whole, no leg standing carried into this closure beside the fresh extraction gate, and the gate at this closure head stands executed whole at this closure at 1,097 passed and 0 failed. plain-base stands executed whole at 1,095 passed and 0 failed and plain-slice at 1,097 passed and 0 failed, moved-section-base stands executed whole at 1,091 passed and 4 failed at a_set_holding_no_borderline_flag_stands_no_section, every_collection_command_counts_a_repeated_entry_at_each_standing, the_example_matches_its_golden_through_the_command and the_example_matches_its_golden_through_the_library, dup-section-base at 1,092 passed and 3 failed at exactly the first, third and fourth of those pins, moved-section-slice at 1,092 passed and 5 failed and dup-section-slice at 1,093 passed and 4 failed, each standing as its base set with the restated fencing pin standing added and the pin's fall standing at its new slice assertion with its panic standing at rust/tests/test_borderline_reading.rs line 514, cand-moved at 1,093 passed and 4 failed and cand-dup at 1,094 passed and 3 failed, each at exactly its base set with the fencing pin passing whole in its shipped form, and cand-status49 standing executed at this closure as a first execution at exactly its three falls by name, contract_carries_the_round_49_obligations, readme_reports_the_round_49_status and readme_reports_the_round_4_standing, each fall standing as an assertion failure alone with no fault signature standing beside its set, every set standing at its stated seat, no executed set parting from its stated set at any seat, and the stopping rule standing unfired. The records items stand named in the open, the build record's hosted account standing observed on the build record by the spec review, by the standards review and by the red team at the thin accounting seat, the Round 48 closure record's two self disclosed partings, the design's five seat pricing of its README movement standing against the executed four lines and the staged landing's filename timestamp standing about an hour ahead of its filing moment, the Round 48 closure red team's diff Observation on the retired count pin's name standing surviving exactly once per file inside the met line's own narration of its retirement, the Round 48 slice spec review's Observation on the generated step's seat in the built chain, the Round 49 design desk's records item on the Round 48 design note's section draft figure and its four machinery items, the money shot item standing answered by the Grokbot claim of 2026-12-01 claiming that seat and charged to no seat of this round, and the build's machinery items, its premise script's first form standing corrected in the script with the corrected run standing clean, its first ground pass's overstated in conversation report standing corrected by the counted verification in its on disk log, its two fault killed warm up first runs standing as no counted execution, its first clippy invocation's argument form refusal standing corrected by the whole re-run, and its one formatting adoption standing at the seat named above, none of the items moving a verdict or the slice's texts. The round's obligations pin and its status pin stand in the family's form as charged, the status pin carrying two assertions in all, and the suite stands at 1097. No amendment stands spent by the round, FIX-CK-33 standing free and unspent and FIX-CK-27 standing unconsumed.
 - Slice 50 has landed. It carries the borderline sections bound in their slices under CK-72, the hand built pin of FIX-CK-23 restated to assert each section of the borderline reading standing whole in its own slice, its lines standing equal in order to the lines CK-24 states for a section, asserted once per section over the sections of its fixture beside the closing the pin asserts whole as its last part, and no rendering moving.
-- The Rust port has landed. It carries the behavior the Python package carried, checked against the same goldens, and the Python tree stands removed under PORT-9.
-- Local gate, cargo test, cargo fmt --check, and cargo clippy --all-targets -- -D warnings. CI runs the same commands.
+
+</details>
 
 ## License
 

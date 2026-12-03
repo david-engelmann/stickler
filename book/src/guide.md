@@ -4,12 +4,35 @@ Stickler is a command line tool that reviews code against named rules, checks a 
 
 ## Installation
 
-Build from source on Rust `1.80` or newer. No release binaries or crates.io package are published yet, so the install script and `cargo binstall` have nothing to fetch until a release with binaries exists.
+### Install or build from source (works today on Rust `1.80` or newer)
+
+Install directly from GitHub with Cargo, or clone the repository to run the bundled fixtures, golden verifier, and Rust library quickstart.
+
+```sh
+cargo install --git https://github.com/david-engelmann/stickler --bin stickler --locked
+```
 
 ```sh
 git clone https://github.com/david-engelmann/stickler.git
 cd stickler
 cargo install --path . --bin stickler --locked
+cargo run --quiet --example quickstart
+bash examples/verify.sh
+```
+
+### Prebuilt binary and Cargo Binstall (`v0.2.0` release channel)
+
+By default `cargo install` places the binary in `~/.cargo/bin` (or `$CARGO_HOME/bin`, or `<DIR>/bin` when `--root` or `CARGO_INSTALL_ROOT` is set). The `install.sh` script activates once the `v0.2.0` GitHub Release is published with its binary archives, and `cargo binstall` activates once `v0.2.0` is released and published to crates.io.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/stickler/main/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Pass `--to <DIR>` to install somewhere other than `$HOME/.local/bin`, and ensure the destination directory stands on `PATH`.
+
+```sh
+cargo binstall stickler
 ```
 
 ## 60-Second Walkthrough
