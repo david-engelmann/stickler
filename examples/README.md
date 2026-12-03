@@ -35,7 +35,11 @@ The script exits with status `0` when every output and exit code matches, status
 
 ## Sample captured output
 
-`stickler render examples/recorded_review.json` prints the committed `recorded_review.txt` and exits with status 1.
+The commands below use the release binary from the build step above. This one prints the committed `recorded_review.txt` and exits with status 1.
+
+```sh
+./target/release/stickler render examples/recorded_review.json
+```
 
 ```text
 Review of orders change, recorded review
@@ -53,7 +57,11 @@ Standard, A handler names the failures it expects so the failures nobody expecte
 Rewrite,     except Exception:
 ```
 
-`stickler contested examples/contested.json` prints the committed `contested.txt` and exits with status 0.
+This one prints the committed `contested.txt` and exits with status 0.
+
+```sh
+./target/release/stickler contested examples/contested.json
+```
 
 ```text
 Contested
