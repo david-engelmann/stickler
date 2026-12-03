@@ -26,7 +26,78 @@ stickler contested examples/contested.json
 stickler census examples/census.json
 ```
 
-`stickler check` exits with status `0` when the diff is clean and status `1` when objections stand (`sent back`), making it a drop-in pre-review gate in shell scripts and CI pipelines.
+The first command prints this review and exits with status 1, because the review sends the diff back.
+
+```text
+Review of smelly.diff
+Verdict, sent back
+Objections, 2
+
+Objection 1, smell
+Flaw, The added line catches every exception with a bare except clause
+Standard, A handler names the failures it expects so the failures nobody expected still rise where they can be seen
+Rewrite,     except Exception:
+
+Objection 2, smell
+Flaw, The added line sends diagnostics through a print call
+Standard, Diagnostics travel through the logging module so they can be levelled, filtered, and silenced
+Rewrite,         logger.debug(total)
+```
+
+A diff with no objections, such as `examples/clean.diff`, prints this and exits with status 0, so the check command can gate a CI job.
+
+```text
+Review of clean.diff
+Verdict, accepted
+Objections, 0
+```
+
+`stickler render examples/recorded_review.json` prints this recorded review and also exits with status 1.
+
+```text
+Review of orders change, recorded review
+Verdict, sent back
+Objections, 2
+
+Objection 1, naming
+Flaw, The added line binds the order rows to the placeholder name foo
+Standard, A name says what its value holds so the reader never has to hold the assignment in memory to follow the code
+Rewrite, rows = load_rows()
+
+Objection 2, smell
+Flaw, The added line catches every exception with a bare except clause
+Standard, A handler names the failures it expects so the failures nobody expected still rise where they can be seen
+Rewrite,     except Exception:
+```
+
+`stickler contested examples/contested.json` prints this reading over three recorded sets and exits with status 0.
+
+```text
+Contested
+
+Set, round 2 set
+No contested lines
+Flags read, 0
+Contested, 0
+
+Set, pilot set
+No contested lines
+Flags read, 12
+Contested, 0
+
+Set, constructed round 4 example
+ledger.py, line 6, near placeholder name
+cache.py, line 15, near placeholder name
+Flags read, 6
+Contested, 2
+
+Sets read, 3
+Flags read, 18
+Contested flags, 2
+Sets with contested flags, 1
+```
+
+The remaining four commands in the block, `review` over `examples/borderline_set.json`, `split`, `rejudged`, and `census`, each exit with status 0. Their full printouts, and the committed output of every other example command, stand under `examples/` and are checked by `examples/check.sh`.
 
 ## Six Static Shapes and Three Borderline Patterns
 
