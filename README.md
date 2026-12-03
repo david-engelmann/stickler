@@ -6,43 +6,42 @@ Stickler takes one file per command and prints one rendering, checking `11,541` 
 
 [![ci](https://github.com/david-engelmann/stickler/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/stickler/actions/workflows/ci.yml) [![cross-platform](https://github.com/david-engelmann/stickler/actions/workflows/cross-platform.yml/badge.svg)](https://github.com/david-engelmann/stickler/actions/workflows/cross-platform.yml) [![docs](https://github.com/david-engelmann/stickler/actions/workflows/docs.yml/badge.svg)](https://github.com/david-engelmann/stickler/actions/workflows/docs.yml) [![MIT license](https://img.shields.io/badge/license-MIT-c25e00.svg)](LICENSE)
 
-```text
-Pattern
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/stickler-lockup-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/stickler-lockup-light.svg">
+    <img alt="stickler" src="docs/media/stickler-lockup-light.svg" width="360">
+  </picture>
+</p>
 
-Pattern, near placeholder name
-harvest.py, line 6, set pilot set
-harvest.py, line 7, set pilot set
-sorting.py, line 6, set pilot set
-sorting.py, line 11, set pilot set
-sorting.py, line 12, set pilot set
-ledger.py, line 6, set constructed round 4 example
-ledger.py, line 7, set constructed round 4 example
-cache.py, line 15, set constructed round 4 example
-cache.py, line 19, set constructed round 4 example
-Flags read, 9
-Contested, 2
+<p align="center">
+  <a href="docs/THESIS.md">Thesis</a> ·
+  <a href="docs/README.md">Docs</a> ·
+  <a href="docs/GUIDE.md">Guide</a> ·
+  <a href="docs/COOKBOOK.md">Cookbook</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="FORMATS.md">Formats</a> · <a href="docs/COMPARISON.md">Comparison</a> ·
+  <a href="docs/PERFORMANCE.md">Performance</a> ·
+  <a href="docs/FAQ.md">FAQ</a> ·
+  <a href="docs/DEMO.md">Demo</a> ·
+  <a href="schemas/">Schemas</a>
+</p>
 
-Pattern, broad handler
-harvest.py, line 12, set pilot set
-harvest.py, line 18, set pilot set
-sorting.py, line 15, set pilot set
-cache.py, line 10, set constructed round 4 example
-Flags read, 4
-Contested, 0
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/stickler-hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/stickler-hero-light.svg">
+    <img alt="stickler hero overview" src="docs/media/stickler-hero-light.svg" width="880">
+  </picture>
+</p>
 
-Pattern, shared member default
-windows.py, line 6, set pilot set
-windows.py, line 10, set pilot set
-windows.py, line 14, set pilot set
-windows.py, line 18, set pilot set
-cache.py, line 7, set constructed round 4 example
-Flags read, 5
-Contested, 0
-
-Sets read, 3
-Flags read, 18
-Contested flags, 2
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/spectacle-arc-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/spectacle-arc-light.svg">
+    <img alt="Spectacle Line ecosystem map" src="docs/media/spectacle-arc-light.svg" width="880">
+  </picture>
+</p>
 
 ## Try it
 
@@ -108,21 +107,35 @@ Stickler is the static diff gate and multi-route verdict arbitrator in the five-
 
 ## Documentation
 
+The full searchable handbook is published at [david-engelmann.github.io/stickler](https://david-engelmann.github.io/stickler/).
+
 | Document | What it covers |
 | --- | --- |
+| [docs/THESIS.md](docs/THESIS.md) | Why deterministic static shapes and recorded verdict arbitration beat ad-hoc prompt linting |
 | [docs/README.md](docs/README.md) | The documentation map |
 | [docs/GUIDE.md](docs/GUIDE.md) | Installation, a walkthrough, and the command matrix |
 | [docs/COOKBOOK.md](docs/COOKBOOK.md) | A pipeline across stickler and its sibling tools, and the reusable GitHub Action |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | The processing pipeline and the module map |
 | [docs/FAQ.md](docs/FAQ.md) | Scope, exit codes, and troubleshooting |
 | [docs/DEMO.md](docs/DEMO.md) | How the terminal demo is recorded and rendered |
+| [docs/COMPARISON.md](docs/COMPARISON.md) | How stickler differs from its sibling tools and from hosted eval services |
+| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | Recorded binary size and timing figures |
+| [examples/README.md](examples/README.md) | The example inputs, the command for each, and a script that checks every committed output |
 | [FORMATS.md](FORMATS.md) | The version 1 input formats |
 | [CONTRACT.md](CONTRACT.md) | The behavioural specification and the obligations of each round |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
+| [schemas/](schemas/) | JSON Schema files for the change set, collection, rejudged, review, and split forms |
+| [man/stickler.1](man/stickler.1) | The manual page |
+| [completions/](completions/) | Shell completion scripts for bash, zsh, fish, and PowerShell |
 
 ## Install
 
-Install directly from GitHub or build from a local checkout on Rust `1.80` or newer.
+Install a prebuilt `v0.2.0` release binary on Linux or macOS with `SHA256SUMS` verification, or build from source on Rust `1.80` or newer.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/stickler/main/install.sh | sh -s -- --version v0.2.0
+export PATH="$HOME/.local/bin:$PATH"
+```
 
 ```sh
 cargo install --git https://github.com/david-engelmann/stickler --bin stickler --locked
@@ -134,16 +147,19 @@ cd stickler
 cargo install --path . --bin stickler --locked
 ```
 
-Prebuilt release binaries on Linux and macOS (`install.sh`) and `cargo binstall` activate when the `v0.2.0` GitHub Release is tagged.
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/stickler/main/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
-```
+`cargo binstall` activates once `v0.2.0` is also published to crates.io.
 
 ```sh
 cargo binstall stickler
 ```
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/stickler-architecture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/stickler-architecture-light.svg">
+    <img alt="stickler architecture" src="docs/media/stickler-architecture-light.svg" width="880">
+  </picture>
+</p>
 
 ## Quickstart
 
