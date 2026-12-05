@@ -3,6 +3,7 @@
 
 use crate::json::JsonValue;
 
+/// The three objection categories a review may carry.
 pub const CATEGORIES: [&str; 3] = ["naming", "structure", "smell"];
 const OBJECTION_FIELDS: [&str; 4] = ["flaw", "standard", "rewrite", "category"];
 const TEXT_FIELDS: [&str; 3] = ["flaw", "standard", "rewrite"];
