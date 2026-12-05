@@ -13,7 +13,7 @@
 
 use crate::pycompat::{is_decimal_digit, is_identifier, is_keyword, is_python_space, strip_str};
 
-/// The six placeholder names the checker treats as a smell.
+/// The six placeholder names the checker raises as naming objections.
 pub const PLACEHOLDERS: [&str; 6] = ["data2", "temp2", "foo", "bar", "stuff", "thing"];
 
 /// The three names the checker treats as near placeholders and flags as borderline.
