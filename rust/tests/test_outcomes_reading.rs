@@ -449,7 +449,15 @@ fn the_example_matches_its_golden_through_the_library() {
 /// so no flag line, section head, or closing line is
 /// forged. A handed reading the loaders refused prints
 /// its fields raw nowhere, as the collection readings
-/// before it stood closed from their first writing.
+/// before it stood closed from their first writing. The
+/// sections of the same rendering stand asserted
+/// whole in their own slices beside the closing,
+/// the closing standing asserted whole as the
+/// rendering's last part under CK-73, so a build
+/// that moves a line within a section or stands a
+/// line of a section twice fails at the section it
+/// touches, where the closing counts stand
+/// unchanged.
 #[test]
 fn a_line_break_in_a_hand_built_reading_forges_no_flag_head_or_closing_line() {
     let reading = OutcomesReading {
@@ -504,4 +512,27 @@ fn a_line_break_in_a_hand_built_reading_forges_no_flag_head_or_closing_line() {
         "{rendered}"
     );
     assert!(!rendered.contains("evil.py"), "{rendered}");
+    let sections: [&str; 3] = [
+        "Judged stickler\n, line 4, , set, \nFlags read, 1",
+        "Judged clean\nNo flagged lines\nFlags read, 0",
+        "Unjudged\nNo flagged lines\nFlags read, 0",
+    ];
+    let parts: Vec<&str> = rendered.split("\n\n").collect();
+    let blocks = &parts[1..parts.len() - 1];
+    assert_eq!(
+        blocks.len(),
+        sections.len(),
+        "the outcomes output stands in its sections\n{rendered}"
+    );
+    for (index, section) in sections.iter().enumerate() {
+        assert_eq!(
+            blocks[index], *section,
+            "the outcomes section stands whole in its own slice\n{rendered}"
+        );
+    }
+    assert_eq!(
+        parts[parts.len() - 1],
+        "Sets read, 1\nFlags read, 1\nJudged stickler, 1\nJudged clean, 0\nUnjudged, 0\n",
+        "the outcomes closing stands whole as the last part\n{rendered}"
+    );
 }
