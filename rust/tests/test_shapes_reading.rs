@@ -669,7 +669,14 @@ fn a_line_break_in_a_category_is_fenced_in_its_judgement_line() {
 /// structural word prints fenced in its head, so the
 /// head line stands as one line and no closing line
 /// is forged, the posture CK-30 states for a handed
-/// section outside the six shapes.
+/// section outside the six shapes. The sections of
+/// the same rendering stand asserted whole in
+/// their own slices beside the closing, the closing
+/// standing asserted whole as the rendering's last
+/// part under CK-75, so a build that moves a line
+/// within a section or stands a line of a section
+/// twice fails at the section it touches, where
+/// the closing counts stand unchanged.
 #[test]
 fn a_line_break_in_a_section_shape_name_is_fenced_in_its_head() {
     let reading = ShapesReading {
@@ -688,6 +695,26 @@ fn a_line_break_in_a_section_shape_name_is_fenced_in_its_head() {
     assert!(
         rendered.lines().any(|line| line == "Judgements read, 1"),
         "{rendered}"
+    );
+    let sections: [&str; 1] =
+        ["Shape, \napp.py, judgement 1, smell, set, one set\nJudgements read, 1"];
+    let parts: Vec<&str> = rendered.split("\n\n").collect();
+    let blocks = &parts[1..parts.len() - 1];
+    assert_eq!(
+        blocks.len(),
+        sections.len(),
+        "the shapes output stands in its sections\n{rendered}"
+    );
+    for (index, section) in sections.iter().enumerate() {
+        assert_eq!(
+            blocks[index], *section,
+            "the shapes section stands whole in its own slice\n{rendered}"
+        );
+    }
+    assert_eq!(
+        parts[parts.len() - 1],
+        "Sets read, 1\nJudgements read, 1\n",
+        "the shapes closing stands whole as the last part\n{rendered}"
     );
 }
 
