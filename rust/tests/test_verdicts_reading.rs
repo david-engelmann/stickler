@@ -531,7 +531,14 @@ fn handed_entry(model: &str, choice: &str, confidence: &str) -> VerdictEntry {
 /// holding a break and a closing line's own text
 /// prints as the empty field in the section head and
 /// in the flag lines alike, so no section head or
-/// closing line is forged.
+/// closing line is forged. The sections of the
+/// same rendering stand asserted whole in their
+/// own slices beside the closing, the closing
+/// standing asserted whole as the rendering's last
+/// part under CK-74, so a build that moves a line
+/// within a section or stands a line of a section
+/// twice fails at the section it touches, where
+/// the closing counts stand unchanged.
 #[test]
 fn a_line_break_in_a_section_label_forges_no_closing_line() {
     let reading = VerdictsReading {
@@ -561,6 +568,27 @@ fn a_line_break_in_a_section_label_forges_no_closing_line() {
     assert!(
         !rendered.lines().any(|line| line == "Sets read, 99"),
         "{rendered}"
+    );
+    let sections: [&str; 1] = [
+        "Set, \napp.py, line 4, near placeholder name, set, \nVerdict, jev-1.13.0, stickler\nReason, jev-1.13.0 chose stickler with confidence 0.9\nVerdicts read, 1",
+    ];
+    let parts: Vec<&str> = rendered.split("\n\n").collect();
+    let blocks = &parts[1..parts.len() - 1];
+    assert_eq!(
+        blocks.len(),
+        sections.len(),
+        "the verdicts output stands in its sections\n{rendered}"
+    );
+    for (index, section) in sections.iter().enumerate() {
+        assert_eq!(
+            blocks[index], *section,
+            "the verdicts section stands whole in its own slice\n{rendered}"
+        );
+    }
+    assert_eq!(
+        parts[parts.len() - 1],
+        "Sets read, 1\nFlags read, 1\nFlags with verdicts, 1\nVerdicts read, 1\nChose stickler, 1\nChose clean, 0\nAbstained, 0\n",
+        "the verdicts closing stands whole as the last part\n{rendered}"
     );
 }
 
