@@ -865,7 +865,14 @@ fn a_line_break_in_a_constructed_reason_is_fenced_whole_in_its_pairs_second_line
 /// pairs count in the verdicts read count and in
 /// none of the three outcome counts, the posture
 /// CK-32 states for a handed section outside the
-/// three outcome words.
+/// three outcome words. The sections of the same
+/// rendering stand asserted whole in their own
+/// slices beside the closing, the closing standing
+/// asserted whole as the rendering's last part
+/// under CK-76, so a build that moves a line within
+/// a section or stands a line of a section twice
+/// fails at the section it touches, where the
+/// closing counts stand unchanged.
 #[test]
 fn a_line_break_in_a_section_outcome_word_is_fenced_in_its_head() {
     let reading = ChoicesReading {
@@ -898,6 +905,27 @@ fn a_line_break_in_a_section_outcome_word_is_fenced_in_its_head() {
     assert_eq!(count_after(closings, "Chose stickler, "), 0);
     assert_eq!(count_after(closings, "Chose clean, "), 0);
     assert_eq!(count_after(closings, "Abstained, "), 0);
+    let sections: [&str; 1] = [
+        "\napp.py, line 4, near placeholder name, set, one set\nVerdict, jev-1.13.0, stickler\nReason, jev-1.13.0 chose stickler with confidence 0.9\nVerdicts read, 1",
+    ];
+    let parts: Vec<&str> = rendered.split("\n\n").collect();
+    let blocks = &parts[1..parts.len() - 1];
+    assert_eq!(
+        blocks.len(),
+        sections.len(),
+        "the choices output stands in its sections\n{rendered}"
+    );
+    for (index, section) in sections.iter().enumerate() {
+        assert_eq!(
+            blocks[index], *section,
+            "the choices section stands whole in its own slice\n{rendered}"
+        );
+    }
+    assert_eq!(
+        parts[parts.len() - 1],
+        "Sets read, 1\nFlags read, 1\nFlags with verdicts, 1\nVerdicts read, 1\nChose stickler, 0\nChose clean, 0\nAbstained, 0\n",
+        "the choices closing stands whole as the last part\n{rendered}"
+    );
 }
 
 /// The closing verdicts read count prints as the sum
