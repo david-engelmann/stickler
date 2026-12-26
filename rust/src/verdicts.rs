@@ -16,6 +16,7 @@ use num_rational::BigRational;
 use crate::checker::Flag;
 use crate::json::{parse_units, JsonNumber, JsonValue};
 
+/// The two labels the verdict seat asks a decision model to choose between.
 pub const LABELS: [&str; 2] = ["stickler", "clean"];
 
 /// The two readings of each borderline pattern, clean first and

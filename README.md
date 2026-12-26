@@ -2,7 +2,7 @@
 
 Stickler is a command line tool that reviews code against named rules, checks a diff with a built in checker, and prints readings over verdicts that decision model routes recorded while judging a change set against those rules.
 
-Stickler takes one file per command and prints one rendering, checking `11,541` Python diffs per second from a `1039 KiB` standalone binary. Every command runs offline, and no command calls a model. The recorded verdicts the readings run over were produced in earlier rounds by the routes they name and stand committed under examples as fixtures.
+Stickler takes one file per command and prints one rendering from a standalone binary. Every command runs offline, and no command calls a model. The recorded verdicts the readings run over were produced in earlier rounds by the routes they name and stand committed under examples as fixtures.
 
 [![ci](https://github.com/david-engelmann/stickler/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/stickler/actions/workflows/ci.yml) [![cross-platform](https://github.com/david-engelmann/stickler/actions/workflows/cross-platform.yml/badge.svg)](https://github.com/david-engelmann/stickler/actions/workflows/cross-platform.yml) [![docs](https://github.com/david-engelmann/stickler/actions/workflows/docs.yml/badge.svg)](https://github.com/david-engelmann/stickler/actions/workflows/docs.yml) [![MIT license](https://img.shields.io/badge/license-MIT-c25e00.svg)](LICENSE)
 
