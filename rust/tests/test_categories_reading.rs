@@ -730,7 +730,14 @@ fn a_line_break_in_a_shape_name_is_fenced_in_its_judgement_line() {
 /// A section category name holding a break and a
 /// structural word prints fenced in its head, so the
 /// head line stands as one line and no closing line
-/// is forged.
+/// is forged. The sections of the same rendering
+/// stand asserted whole in their own slices beside
+/// the closing, the closing standing asserted whole
+/// as the rendering's last part under CK-77, so a
+/// build that moves a line within a section or
+/// stands a line of a section twice fails at the
+/// section it touches, where the closing counts
+/// stand unchanged.
 #[test]
 fn a_line_break_in_a_section_category_name_is_fenced_in_its_head() {
     let reading = CategoriesReading {
@@ -752,6 +759,26 @@ fn a_line_break_in_a_section_category_name_is_fenced_in_its_head() {
     assert!(
         rendered.lines().any(|line| line == "Judgements read, 1"),
         "{rendered}"
+    );
+    let sections: [&str; 1] =
+        ["Category, \napp.py, judgement 1, print call, set, one set\nJudgements read, 1"];
+    let parts: Vec<&str> = rendered.split("\n\n").collect();
+    let blocks = &parts[1..parts.len() - 1];
+    assert_eq!(
+        blocks.len(),
+        sections.len(),
+        "the categories output stands in its sections\n{rendered}"
+    );
+    for (index, section) in sections.iter().enumerate() {
+        assert_eq!(
+            blocks[index], *section,
+            "the categories section stands whole in its own slice\n{rendered}"
+        );
+    }
+    assert_eq!(
+        parts[parts.len() - 1],
+        "Sets read, 1\nJudgements read, 1\n",
+        "the categories closing stands whole as the last part\n{rendered}"
     );
 }
 
