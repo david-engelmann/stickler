@@ -1030,8 +1030,15 @@ fn a_line_break_in_a_constructed_reason_is_fenced_whole_in_its_pairs_second_line
 /// and a closing line's own text mints no line and
 /// splits none, the section head standing as one of
 /// the three fixed literals the head helper states,
-/// and the section's pairs still count in the
-/// verdicts read counts the rendering states.
+/// so the head line stands as one line and no
+/// closing line is forged. The sections of the same
+/// rendering stand asserted whole in their own
+/// slices beside the closing, the closing standing
+/// asserted whole as the rendering's last part
+/// under CK-79, so a build that moves a line within
+/// a section or stands a line of a section twice
+/// fails at the section it touches, where the
+/// closing counts stand unchanged.
 #[test]
 fn a_line_break_in_a_handed_judgement_word_mints_no_line() {
     let reading = JudgementsReading {
@@ -1057,6 +1064,26 @@ fn a_line_break_in_a_handed_judgement_word_mints_no_line() {
         "{rendered}"
     );
     assert_eq!(verdicts_read_counts(&rendered), vec![1, 1]);
+    let sections: [&str; 1] =
+        ["Unjudged\napp.py, line 4, near placeholder name, set, one set\nVerdict, jev-1.13.0, stickler\nReason, jev-1.13.0 chose stickler with confidence 0.9\nVerdicts read, 1"];
+    let parts: Vec<&str> = rendered.split("\n\n").collect();
+    let blocks = &parts[1..parts.len() - 1];
+    assert_eq!(
+        blocks.len(),
+        sections.len(),
+        "the judgements output stands in its sections\n{rendered}"
+    );
+    for (index, section) in sections.iter().enumerate() {
+        assert_eq!(
+            blocks[index], *section,
+            "the judgements section stands whole in its own slice\n{rendered}"
+        );
+    }
+    assert_eq!(
+        parts[parts.len() - 1],
+        "Sets read, 1\nFlags read, 1\nFlags with verdicts, 1\nVerdicts read, 1\nChose stickler, 1\nChose clean, 0\nAbstained, 0\n",
+        "the judgements closing stands whole as the last part\n{rendered}"
+    );
 }
 
 /// A handed section carrying a judgement outside the
