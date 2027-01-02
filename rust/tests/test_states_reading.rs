@@ -1048,11 +1048,19 @@ fn a_defective_collection_renders_its_defects_and_no_reading() {
 
 /// A file group head file name holding a break and a
 /// verdicts read line's own text prints as the empty
-/// field, so no closing line is forged. It catches
-/// the dropped helper mutation ME in pure form at
-/// this position, the head position of this reading
-/// printing its key as a field through the one
-/// helper, in stated contrast to CK-38.
+/// field, so the head line stands as one line and no
+/// closing line is forged. It catches the dropped
+/// helper mutation ME in pure form at this position,
+/// the head position of this reading printing its key
+/// as a field through the one helper, in stated
+/// contrast to CK-38. The sections of the same
+/// rendering stand asserted whole in their own slices
+/// beside the closing, the closing standing asserted
+/// whole as the rendering's last part under CK-81, so
+/// a build that moves a line within a section or
+/// stands a line of a section twice fails at the
+/// section it touches, where the closing counts stand
+/// unchanged.
 #[test]
 fn a_line_break_in_a_file_group_head_file_name_forges_no_closing_line() {
     let reading = StatesReading {
@@ -1083,6 +1091,29 @@ fn a_line_break_in_a_file_group_head_file_name_forges_no_closing_line() {
     );
     assert_eq!(verdicts_read_counts(&rendered), vec![1, 1, 0, 0, 1]);
     assert!(!rendered.contains("evil.py"), "{rendered}");
+    let sections: [&str; 3] = [
+        "Judged stickler\nFile, \napp.py, line 4, near placeholder name, set, one set\nVerdict, jev-1.13.0, stickler\nReason, jev-1.13.0 chose stickler with confidence 0.9\nVerdicts read, 1\nVerdicts read, 1",
+        "Judged clean\nNo files\nVerdicts read, 0",
+        "Unjudged\nNo files\nVerdicts read, 0",
+    ];
+    let parts: Vec<&str> = rendered.split("\n\n").collect();
+    let blocks = &parts[1..parts.len() - 1];
+    assert_eq!(
+        blocks.len(),
+        sections.len(),
+        "the states output stands in its sections\n{rendered}"
+    );
+    for (index, section) in sections.iter().enumerate() {
+        assert_eq!(
+            blocks[index], *section,
+            "the states section stands whole in its own slice\n{rendered}"
+        );
+    }
+    assert_eq!(
+        parts[parts.len() - 1],
+        "Sets read, 1\nFiles read, 1\nFlags read, 1\nFlags with verdicts, 1\nVerdicts read, 1\nChose stickler, 1\nChose clean, 0\nAbstained, 0\n",
+        "the states closing stands whole as the last part\n{rendered}"
+    );
 }
 
 /// A file name holding a break and a verdicts read
